@@ -1,0 +1,40 @@
+# Équipe archive (stor-lab) : PVC de l'appli archive-viewer
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: archive
+  namespace: stor-lab
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: ""
+  volumeName: archive-pv
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: archive-viewer
+  namespace: stor-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: archive-viewer
+  template:
+    metadata:
+      labels:
+        app: archive-viewer
+    spec:
+      containers:
+        - name: viewer
+          image: busybox:1.36
+          command: ["sh", "-c", "sleep 3600000"]
+          volumeMounts:
+            - name: data
+              mountPath: /archive
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: archive
