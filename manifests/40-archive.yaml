@@ -6,8 +6,7 @@ metadata:
   namespace: stor-lab
 spec:
   accessModes: ["ReadWriteOnce"]
-  storageClassName: ""
-  volumeName: archive-pv
+  storageClassName: "local-path"
   resources:
     requests:
       storage: 1Gi
