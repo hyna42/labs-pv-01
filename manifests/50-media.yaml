@@ -4,7 +4,7 @@ metadata:
   name: shared-media
   namespace: stor-lab
 spec:
-  accessModes: ["ReadWriteMany"]
+  accessModes: ["ReadWriteOnce"]
   storageClassName: local-path
   resources:
     requests:
