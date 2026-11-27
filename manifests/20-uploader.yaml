@@ -5,7 +5,7 @@ metadata:
   namespace: stor-lab
 spec:
   accessModes: ["ReadWriteOnce"]
-  storageClassName: fast-ssd
+  storageClassName: "local-path"
   resources:
     requests:
       storage: 500Mi
