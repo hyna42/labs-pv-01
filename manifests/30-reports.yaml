@@ -35,4 +35,4 @@ spec:
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: report-data
+            claimName: reports-data
